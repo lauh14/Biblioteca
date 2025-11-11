@@ -1,0 +1,119 @@
+﻿@model IEnumerable<Biblioteca.Models.Livro>
+
+@{
+	ViewData["Title"] = "Lista de Livros";
+}
+
+<style>
+	body {
+		font-family: 'Poppins', sans-serif;
+		background-color: #faf9fb;
+		color: #3b2f32;
+		padding: 40px;
+	}
+
+	h1 {
+		text-align: center;
+		color: #b86b77;
+		font-weight: 600;
+		margin-bottom: 25px;
+	}
+
+	.btn-create {
+		display: inline-block;
+		background-color: #e58ca0;
+		color: white;
+		padding: 10px 20px;
+		border-radius: 12px;
+		text-decoration: none;
+		transition: 0.3s;
+		font-weight: 500;
+		margin-bottom: 20px;
+	}
+
+		.btn-create:hover {
+			background-color: #b86b77;
+		}
+
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		background-color: #fff;
+		border-radius: 15px;
+		overflow: hidden;
+		box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+	}
+
+	thead {
+		background-color: #f7d9e0;
+		color: #5e4248;
+	}
+
+	th, td {
+		padding: 12px 16px;
+		text-align: left;
+	}
+
+	tbody tr:nth-child(even) {
+		background-color: #fdf3f5;
+	}
+
+	tbody tr:hover {
+		background-color: #fbe4e9;
+		transition: 0.2s;
+	}
+
+	a.action-link {
+		color: #b86b77;
+		text-decoration: none;
+		font-weight: 500;
+		margin: 0 4px;
+		transition: 0.3s;
+	}
+
+		a.action-link:hover {
+			color: #e58ca0;
+			text-decoration: underline;
+		}
+
+	.actions {
+		white-space: nowrap;
+		text-align: center;
+	}
+</style>
+
+<h1>📚 Lista de Livros</h1>
+
+<p>
+	<a asp-action="Create" class="btn-create">＋ Novo Livro</a>
+</p>
+
+<table class="table">
+	<thead>
+		<tr>
+			<th>@Html.DisplayNameFor(model => model.Titulo)</th>
+			<th>@Html.DisplayNameFor(model => model.Autor)</th>
+			<th>@Html.DisplayNameFor(model => model.AnoPublicacao)</th>
+			<th>@Html.DisplayNameFor(model => model.Estoque)</th>
+			<th>@Html.DisplayNameFor(model => model.Categoria)</th>
+			<th class="actions">Ações</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var item in Model)
+		{
+			<tr>
+				<td>@Html.DisplayFor(modelItem => item.Titulo)</td>
+				<td>@Html.DisplayFor(modelItem => item.Autor)</td>
+				<td>@Html.DisplayFor(modelItem => item.AnoPublicacao)</td>
+				<td>@Html.DisplayFor(modelItem => item.Estoque)</td>
+				<td>@Html.DisplayFor(modelItem => item.Categoria.Nome)</td>
+				<td class="actions">
+					<a asp-action="Edit" asp-route-id="@item.Id" class="action-link">✏️ Editar</a> |
+					<a asp-action="Details" asp-route-id="@item.Id" class="action-link">🔍 Detalhes</a> |
+					<a asp-action="Delete" asp-route-id="@item.Id" class="action-link">🗑️ Excluir</a>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>

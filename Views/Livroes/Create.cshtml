@@ -1,0 +1,143 @@
+﻿@model Biblioteca.Models.Livro
+
+@{
+	ViewData["Title"] = "Cadastrar Livro";
+}
+
+<style>
+	body {
+		font-family: 'Poppins', sans-serif;
+		background-color: #faf9fb;
+		color: #3b2f32;
+		padding: 40px;
+	}
+
+	h1 {
+		text-align: center;
+		color: #b86b77;
+		font-weight: 600;
+		margin-bottom: 25px;
+	}
+
+	h4 {
+		color: #8a6a70;
+		text-align: center;
+		font-weight: 500;
+		margin-bottom: 15px;
+	}
+
+	form {
+		background-color: #fff;
+		padding: 25px;
+		border-radius: 15px;
+		box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+	}
+
+	.form-group {
+		margin-bottom: 15px;
+	}
+
+	label {
+		font-weight: 500;
+		color: #8a6a70;
+	}
+
+	input, select {
+		border: 1px solid #d6c9cc;
+		border-radius: 10px;
+		padding: 8px 10px;
+		width: 100%;
+		transition: 0.3s;
+	}
+
+		input:focus, select:focus {
+			border-color: #b86b77;
+			outline: none;
+			box-shadow: 0 0 4px rgba(184,107,119,0.3);
+		}
+
+	.btn-primary {
+		background-color: #b86b77;
+		border: none;
+		padding: 10px 18px;
+		border-radius: 12px;
+		font-weight: 500;
+		color: white;
+		transition: 0.3s;
+	}
+
+		.btn-primary:hover {
+			background-color: #e58ca0;
+		}
+
+	a {
+		color: #b86b77;
+		text-decoration: none;
+		transition: 0.3s;
+		font-weight: 500;
+	}
+
+		a:hover {
+			text-decoration: underline;
+			color: #e58ca0;
+		}
+
+	.back-link {
+		display: inline-block;
+		margin-top: 15px;
+		text-align: center;
+		width: 100%;
+	}
+</style>
+
+<h1>📚 Cadastrar Novo Livro</h1>
+
+<h4>Preencha as informações abaixo</h4>
+<hr />
+
+<div class="row justify-content-center">
+	<div class="col-md-5">
+		<form asp-action="Create">
+			<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+			<div class="form-group">
+				<label asp-for="Titulo" class="control-label">Título</label>
+				<input asp-for="Titulo" class="form-control" />
+				<span asp-validation-for="Titulo" class="text-danger"></span>
+			</div>
+
+			<div class="form-group">
+				<label asp-for="Autor" class="control-label">Autor</label>
+				<input asp-for="Autor" class="form-control" />
+				<span asp-validation-for="Autor" class="text-danger"></span>
+			</div>
+
+			<div class="form-group">
+				<label asp-for="AnoPublicacao" class="control-label">Ano de Publicação</label>
+				<input asp-for="AnoPublicacao" class="form-control" />
+				<span asp-validation-for="AnoPublicacao" class="text-danger"></span>
+			</div>
+
+			<div class="form-group">
+				<label asp-for="Estoque" class="control-label">Quantidade em Estoque</label>
+				<input asp-for="Estoque" class="form-control" />
+				<span asp-validation-for="Estoque" class="text-danger"></span>
+			</div>
+
+			<div class="form-group">
+				<label asp-for="CategoriaId" class="control-label">Categoria</label>
+				<select asp-for="CategoriaId" class="form-control" asp-items="ViewBag.CategoriaId"></select>
+			</div>
+
+			<div class="form-group text-center">
+				<input type="submit" value="Salvar Livro" class="btn btn-primary" />
+			</div>
+		</form>
+
+		<div class="back-link">
+			<a asp-action="Index">⬅️ Voltar à Lista</a>
+		</div>
+	</div>
+</div>
+
+

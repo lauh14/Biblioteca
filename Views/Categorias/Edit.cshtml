@@ -1,0 +1,114 @@
+﻿@model Biblioteca.Models.Categoria
+
+@{
+	ViewData["Title"] = "Editar Categoria";
+}
+
+<style>
+	body {
+		font-family: 'Poppins', sans-serif;
+		background-color: #faf9fb;
+		color: #333;
+		padding: 40px;
+	}
+
+	h1 {
+		text-align: center;
+		color: #b86b77;
+		font-weight: 600;
+		margin-bottom: 10px;
+	}
+
+	h4 {
+		text-align: center;
+		color: #6d4c55;
+		font-weight: 500;
+		margin-bottom: 25px;
+	}
+
+	.form-container {
+		background-color: #fff;
+		border-radius: 16px;
+		padding: 30px;
+		max-width: 420px;
+		margin: 0 auto;
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+	}
+
+	label {
+		color: #5b424a;
+		font-weight: 500;
+	}
+
+	.form-control {
+		border: 1px solid #e6cfd8;
+		border-radius: 10px;
+		padding: 10px;
+		width: 100%;
+		transition: border-color 0.3s;
+	}
+
+		.form-control:focus {
+			border-color: #d7a9b9;
+			box-shadow: 0 0 5px rgba(215, 169, 185, 0.3);
+		}
+
+	.btn-save {
+		background-color: #d7a9b9;
+		border: none;
+		padding: 10px 25px;
+		border-radius: 25px;
+		font-weight: 500;
+		color: white;
+		cursor: pointer;
+		transition: 0.3s;
+		display: block;
+		margin: 15px auto 0 auto;
+	}
+
+		.btn-save:hover {
+			background-color: #c68ca5;
+		}
+
+	.back-link {
+		display: block;
+		text-align: center;
+		text-decoration: none;
+		color: #b86b77;
+		margin-top: 15px;
+		font-weight: 500;
+		transition: color 0.3s;
+	}
+
+		.back-link:hover {
+			color: #e58ca0;
+			text-decoration: underline;
+		}
+
+	.text-danger {
+		font-size: 0.9em;
+	}
+</style>
+
+<h1>Editar Categoria</h1>
+<h4>Categoria</h4>
+<hr />
+
+<div class="form-container">
+	<form asp-action="Edit">
+		<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+		<input type="hidden" asp-for="Id" />
+
+		<div class="form-group">
+			<label asp-for="Nome" class="control-label"></label>
+			<input asp-for="Nome" class="form-control" />
+			<span asp-validation-for="Nome" class="text-danger"></span>
+		</div>
+
+		<input type="submit" value="Salvar" class="btn-save" />
+	</form>
+
+	<a asp-action="Index" class="back-link">← Voltar à lista</a>
+</div>
+
+

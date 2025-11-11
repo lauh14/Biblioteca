@@ -1,0 +1,119 @@
+﻿@model IEnumerable<Biblioteca.Models.Categoria>
+
+@{
+	ViewData["Title"] = "Categorias";
+}
+
+<style>
+	body {
+		font-family: 'Poppins', sans-serif;
+		background-color: #faf9fb;
+		color: #3b2f32;
+		padding: 40px;
+	}
+
+	h1 {
+		text-align: center;
+		color: #b86b77;
+		font-weight: 600;
+		margin-bottom: 20px;
+	}
+
+	.btn-create {
+		display: inline-block;
+		background-color: #d7a9b9;
+		color: #fff;
+		text-decoration: none;
+		padding: 10px 25px;
+		border-radius: 25px;
+		font-weight: 500;
+		transition: 0.3s;
+		margin-bottom: 20px;
+	}
+
+		.btn-create:hover {
+			background-color: #c68ca5;
+		}
+
+	table {
+		width: 80%;
+		margin: 0 auto;
+		border-collapse: collapse;
+		border-radius: 12px;
+		overflow: hidden;
+		background-color: #fff;
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+	}
+
+	th {
+		background-color: #f6e8ed;
+		color: #6d4c55;
+		font-weight: 600;
+		text-align: left;
+		padding: 12px 15px;
+	}
+
+	td {
+		padding: 12px 15px;
+		border-top: 1px solid #f0e2e6;
+	}
+
+	tr:hover {
+		background-color: #fdf7f9;
+	}
+
+	.action-links a {
+		color: #b86b77;
+		text-decoration: none;
+		margin: 0 5px;
+		font-weight: 500;
+		transition: color 0.3s;
+	}
+
+		.action-links a:hover {
+			color: #e58ca0;
+			text-decoration: underline;
+		}
+
+	.no-data {
+		text-align: center;
+		padding: 20px;
+		color: #8d7c82;
+	}
+</style>
+
+<h1>Categorias</h1>
+
+<p style="text-align:center;">
+	<a asp-action="Create" class="btn-create">+ Nova Categoria</a>
+</p>
+
+@if (!Model.Any())
+{
+	<div class="no-data">Nenhuma categoria cadastrada ainda 💮</div>
+}
+else
+{
+	<table class="table">
+		<thead>
+			<tr>
+				<th>@Html.DisplayNameFor(model => model.Nome)</th>
+				<th style="width: 200px;">Ações</th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var item in Model)
+			{
+				<tr>
+					<td>@Html.DisplayFor(modelItem => item.Nome)</td>
+					<td class="action-links">
+						<a asp-action="Edit" asp-route-id="@item.Id">Editar</a> |
+						<a asp-action="Details" asp-route-id="@item.Id">Detalhes</a> |
+						<a asp-action="Delete" asp-route-id="@item.Id">Excluir</a>
+					</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+}
+

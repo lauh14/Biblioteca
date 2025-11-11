@@ -1,0 +1,137 @@
+﻿@model Biblioteca.Models.Livro
+
+@{
+	ViewData["Title"] = "Editar Livro";
+}
+
+<style>
+	body {
+		font-family: 'Poppins', sans-serif;
+		background-color: #faf9fb;
+		color: #3b2f32;
+		padding: 40px;
+	}
+
+	h1 {
+		text-align: center;
+		color: #b86b77;
+		font-weight: 600;
+		margin-bottom: 15px;
+	}
+
+	h4 {
+		text-align: center;
+		color: #8a6a70;
+		margin-bottom: 20px;
+		font-weight: 500;
+	}
+
+	.edit-form {
+		background-color: #fff;
+		border-radius: 15px;
+		padding: 30px;
+		box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+		max-width: 600px;
+		margin: 0 auto;
+	}
+
+	.form-group {
+		margin-bottom: 15px;
+	}
+
+	label {
+		font-weight: 500;
+		color: #b86b77;
+	}
+
+	.form-control {
+		border-radius: 10px;
+		border: 1px solid #ddd;
+		padding: 10px;
+		transition: all 0.3s ease;
+	}
+
+		.form-control:focus {
+			border-color: #e58ca0;
+			box-shadow: 0 0 5px rgba(229, 140, 160, 0.4);
+		}
+
+	.btn-primary {
+		background-color: #e58ca0;
+		border: none;
+		padding: 10px 20px;
+		border-radius: 12px;
+		font-weight: 500;
+		color: white;
+		transition: 0.3s;
+		width: 100%;
+	}
+
+		.btn-primary:hover {
+			background-color: #b86b77;
+		}
+
+	a {
+		color: #b86b77;
+		text-decoration: none;
+		transition: 0.3s;
+		display: block;
+		text-align: center;
+		margin-top: 15px;
+		font-weight: 500;
+	}
+
+		a:hover {
+			color: #e58ca0;
+			text-decoration: underline;
+		}
+</style>
+
+<h1>✏️ Editar Livro</h1>
+
+<div class="edit-form">
+	<h4>Atualize as informações</h4>
+	<hr />
+
+	<form asp-action="Edit">
+		<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+		<input type="hidden" asp-for="Id" />
+
+		<div class="form-group">
+			<label asp-for="Titulo" class="control-label"></label>
+			<input asp-for="Titulo" class="form-control" />
+			<span asp-validation-for="Titulo" class="text-danger"></span>
+		</div>
+
+		<div class="form-group">
+			<label asp-for="Autor" class="control-label"></label>
+			<input asp-for="Autor" class="form-control" />
+			<span asp-validation-for="Autor" class="text-danger"></span>
+		</div>
+
+		<div class="form-group">
+			<label asp-for="AnoPublicacao" class="control-label"></label>
+			<input asp-for="AnoPublicacao" class="form-control" />
+			<span asp-validation-for="AnoPublicacao" class="text-danger"></span>
+		</div>
+
+		<div class="form-group">
+			<label asp-for="Estoque" class="control-label"></label>
+			<input asp-for="Estoque" class="form-control" />
+			<span asp-validation-for="Estoque" class="text-danger"></span>
+		</div>
+
+		<div class="form-group">
+			<label asp-for="CategoriaId" class="control-label"></label>
+			<select asp-for="CategoriaId" class="form-control" asp-items="ViewBag.CategoriaId"></select>
+			<span asp-validation-for="CategoriaId" class="text-danger"></span>
+		</div>
+
+		<div class="form-group">
+			<input type="submit" value="Salvar Alterações" class="btn btn-primary" />
+		</div>
+	</form>
+
+	<a asp-action="Index">← Voltar à Lista</a>
+</div>
+

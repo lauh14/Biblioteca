@@ -1,0 +1,102 @@
+﻿@model Biblioteca.Models.Emprestimo
+
+@{
+	ViewData["Title"] = "Detalhes do Empréstimo";
+}
+
+<style>
+	body {
+		font-family: 'Poppins', sans-serif;
+		background-color: #faf9fb;
+		color: #3b2f32;
+		padding: 40px;
+	}
+
+	h1 {
+		text-align: center;
+		color: #b86b77;
+		font-weight: 600;
+		margin-bottom: 10px;
+	}
+
+	h4 {
+		text-align: center;
+		color: #8a6a70;
+		font-weight: 400;
+		margin-bottom: 25px;
+	}
+
+	dl {
+		background-color: #fff;
+		padding: 25px 40px;
+		border-radius: 20px;
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+		width: 500px;
+		margin: 0 auto 25px;
+	}
+
+	dt {
+		font-weight: 600;
+		color: #6d4c55;
+		width: 180px;
+	}
+
+	dd {
+		color: #4b3a3f;
+		margin-bottom: 12px;
+	}
+
+	a {
+		color: #b86b77;
+		text-decoration: none;
+		font-weight: 500;
+		transition: 0.3s;
+	}
+
+		a:hover {
+			color: #e58ca0;
+			text-decoration: underline;
+		}
+
+	.actions {
+		text-align: center;
+		margin-top: 20px;
+	}
+
+	hr {
+		border: 0;
+		height: 1px;
+		background-color: #f0e2e6;
+		margin-bottom: 25px;
+	}
+
+	.icon {
+		color: #d7a9b9;
+		margin-right: 8px;
+	}
+</style>
+
+<h1>Detalhes do Empréstimo</h1>
+<h4>Informações registradas 💮</h4>
+<hr />
+
+<div>
+	<dl class="row">
+		<dt class="col-sm-4">Data de Empréstimo</dt>
+		<dd class="col-sm-8">@Html.DisplayFor(model => model.DataEmprestimo)</dd>
+
+		<dt class="col-sm-4">Data de Devolução</dt>
+		<dd class="col-sm-8">@Html.DisplayFor(model => model.DataDevolucao)</dd>
+
+		<dt class="col-sm-4">Livro</dt>
+		<dd class="col-sm-8">@Html.DisplayFor(model => model.Livro.Titulo)</dd>
+
+		<dt class="col-sm-4">Aluno</dt>
+		<dd class="col-sm-8">@Html.DisplayFor(model => model.Aluno.Nome)</dd>
+	</dl>
+</div>
+
+<div class="actions">
+	<a asp-action="Edit" asp-route-id="@Model?.Id">✏️ Editar</a> |
+	<a asp-action="Index">📚 Voltar à Lista</a>
+</div>

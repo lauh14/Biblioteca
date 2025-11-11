@@ -1,0 +1,141 @@
+﻿@model Biblioteca.Models.Emprestimo
+
+@{
+	ViewData["Title"] = "Novo Empréstimo";
+}
+
+<style>
+	body {
+		font-family: 'Poppins', sans-serif;
+		background-color: #faf9fb;
+		color: #3b2f32;
+		padding: 40px;
+	}
+
+	h1 {
+		text-align: center;
+		color: #b86b77;
+		font-weight: 600;
+		margin-bottom: 10px;
+	}
+
+	h4 {
+		text-align: center;
+		color: #8a6a70;
+		font-weight: 400;
+		margin-bottom: 25px;
+	}
+
+	form {
+		background-color: #fff;
+		padding: 30px;
+		border-radius: 20px;
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+		width: 400px;
+		margin: 0 auto;
+	}
+
+	.form-group {
+		margin-bottom: 15px;
+	}
+
+	label {
+		font-weight: 500;
+		color: #6d4c55;
+		display: block;
+		margin-bottom: 5px;
+	}
+
+	.form-control {
+		border: 1px solid #e7d4da;
+		border-radius: 10px;
+		padding: 8px 10px;
+		width: 100%;
+		font-size: 14px;
+	}
+
+		.form-control:focus {
+			border-color: #d7a9b9;
+			outline: none;
+			box-shadow: 0 0 4px #eac5cf;
+		}
+
+	.btn-primary {
+		background-color: #d7a9b9;
+		color: #fff;
+		border: none;
+		padding: 10px 20px;
+		border-radius: 25px;
+		font-weight: 500;
+		transition: 0.3s;
+		width: 100%;
+		margin-top: 10px;
+	}
+
+		.btn-primary:hover {
+			background-color: #c68ca5;
+		}
+
+	a {
+		color: #b86b77;
+		text-decoration: none;
+		display: inline-block;
+		margin-top: 20px;
+		transition: 0.3s;
+	}
+
+		a:hover {
+			color: #e58ca0;
+			text-decoration: underline;
+		}
+
+	hr {
+		border: 0;
+		height: 1px;
+		background-color: #f0e2e6;
+		margin-bottom: 30px;
+	}
+</style>
+
+<h1>Novo Empréstimo</h1>
+<h4>Preencha os dados abaixo 💮</h4>
+<hr />
+
+<div class="row">
+	<div class="col-md-4">
+		<form asp-action="Create">
+			<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+			<div class="form-group">
+				<label asp-for="LivroId" class="control-label">Livro</label>
+				<select asp-for="LivroId" class="form-control" asp-items="ViewBag.LivroId"></select>
+			</div>
+
+			<div class="form-group">
+				<label asp-for="AlunoId" class="control-label">Aluno</label>
+				<select asp-for="AlunoId" class="form-control" asp-items="ViewBag.AlunoId"></select>
+			</div>
+
+			<div class="form-group">
+				<label asp-for="DataEmprestimo" class="control-label">Data de Empréstimo</label>
+				<input asp-for="DataEmprestimo" class="form-control" />
+				<span asp-validation-for="DataEmprestimo" class="text-danger"></span>
+			</div>
+
+			<div class="form-group">
+				<label asp-for="DataDevolucao" class="control-label">Data de Devolução</label>
+				<input asp-for="DataDevolucao" class="form-control" />
+				<span asp-validation-for="DataDevolucao" class="text-danger"></span>
+			</div>
+
+			<div class="form-group">
+				<input type="submit" value="Salvar Empréstimo" class="btn btn-primary" />
+			</div>
+		</form>
+	</div>
+</div>
+
+<div style="text-align:center;">
+	<a asp-action="Index">← Voltar à lista</a>
+</div>
+

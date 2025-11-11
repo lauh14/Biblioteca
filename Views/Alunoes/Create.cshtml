@@ -1,0 +1,128 @@
+﻿@model Biblioteca.Models.Aluno
+
+@{
+	ViewData["Title"] = "Cadastrar Aluno";
+}
+
+<style>
+	body {
+		font-family: 'Poppins', sans-serif;
+		background-color: #faf9fb;
+		color: #333;
+		padding: 40px;
+	}
+
+	h1 {
+		text-align: center;
+		color: #b86b77;
+		margin-bottom: 10px;
+		font-weight: 600;
+	}
+
+	h4 {
+		text-align: center;
+		color: #6d4c55;
+		margin-bottom: 25px;
+		font-weight: 500;
+	}
+
+	form {
+		background-color: #fff;
+		border-radius: 16px;
+		padding: 30px;
+		max-width: 400px;
+		margin: 0 auto;
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+	}
+
+	label {
+		font-weight: 500;
+		color: #5b424a;
+	}
+
+	.form-control {
+		border: 1px solid #e7d3d8;
+		border-radius: 10px;
+		padding: 10px;
+		margin-bottom: 15px;
+		width: 100%;
+		font-size: 15px;
+		background-color: #fffafc;
+		transition: border 0.3s;
+	}
+
+		.form-control:focus {
+			border-color: #f5b6c6;
+			box-shadow: 0 0 0 0.1rem rgba(245, 182, 198, 0.4);
+			outline: none;
+		}
+
+	.btn-primary {
+		background-color: #f5b6c6;
+		border: none;
+		padding: 10px 25px;
+		border-radius: 25px;
+		font-weight: 500;
+		color: white;
+		cursor: pointer;
+		transition: 0.3s;
+		width: 100%;
+	}
+
+		.btn-primary:hover {
+			background-color: #e497a7;
+		}
+
+	.text-danger {
+		color: #d16b7c;
+		font-size: 14px;
+	}
+
+	.back-link {
+		display: block;
+		text-align: center;
+		margin-top: 20px;
+		color: #b86b77;
+		text-decoration: none;
+		font-weight: 500;
+		transition: color 0.3s;
+	}
+
+		.back-link:hover {
+			color: #e58ca0;
+			text-decoration: underline;
+		}
+</style>
+
+<h1>Cadastrar Aluno</h1>
+<h4>Preencha as informações abaixo</h4>
+<hr />
+
+<div class="row">
+	<div class="col-md-12">
+		<form asp-action="Create">
+			<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+			<div class="form-group">
+				<label asp-for="Nome" class="control-label"></label>
+				<input asp-for="Nome" class="form-control" />
+				<span asp-validation-for="Nome" class="text-danger"></span>
+			</div>
+
+			<div class="form-group">
+				<label asp-for="Matricula" class="control-label"></label>
+				<input asp-for="Matricula" class="form-control" />
+				<span asp-validation-for="Matricula" class="text-danger"></span>
+			</div>
+
+			<div class="form-group">
+				<input type="submit" value="Salvar Aluno" class="btn btn-primary" />
+			</div>
+		</form>
+	</div>
+</div>
+
+<a asp-action="Index" class="back-link">← Voltar à lista</a>
+
+</div>
+

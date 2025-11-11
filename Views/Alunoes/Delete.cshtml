@@ -1,0 +1,102 @@
+﻿@model Biblioteca.Models.Aluno
+
+@{
+	ViewData["Title"] = "Excluir Aluno";
+}
+
+<style>
+	body {
+		font-family: 'Poppins', sans-serif;
+		background-color: #faf9fb;
+		color: #333;
+		padding: 40px;
+	}
+
+	h1 {
+		text-align: center;
+		color: #b86b77;
+		margin-bottom: 10px;
+		font-weight: 600;
+	}
+
+	h3 {
+		text-align: center;
+		color: #6d4c55;
+		font-weight: 500;
+		margin-bottom: 25px;
+	}
+
+	dl {
+		background-color: #fff;
+		border-radius: 16px;
+		padding: 25px 30px;
+		max-width: 450px;
+		margin: 0 auto 30px auto;
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+	}
+
+	dt {
+		color: #5b424a;
+		font-weight: 600;
+		margin-top: 10px;
+	}
+
+	dd {
+		margin-left: 0;
+		margin-bottom: 10px;
+		font-size: 15px;
+		color: #444;
+	}
+
+	.btn-danger {
+		background-color: #f5b6c6;
+		border: none;
+		padding: 10px 25px;
+		border-radius: 25px;
+		font-weight: 500;
+		color: white;
+		cursor: pointer;
+		transition: 0.3s;
+	}
+
+		.btn-danger:hover {
+			background-color: #e497a7;
+		}
+
+	.back-link {
+		color: #b86b77;
+		text-decoration: none;
+		font-weight: 500;
+		transition: color 0.3s;
+		margin-left: 10px;
+	}
+
+		.back-link:hover {
+			color: #e58ca0;
+			text-decoration: underline;
+		}
+
+	form {
+		text-align: center;
+	}
+</style>
+
+<h1>Excluir Aluno</h1>
+<h3>Tem certeza de que deseja excluir este aluno?</h3>
+
+<div>
+	<dl class="row">
+		<dt>@Html.DisplayNameFor(model => model.Nome)</dt>
+		<dd>@Html.DisplayFor(model => model.Nome)</dd>
+
+		<dt>@Html.DisplayNameFor(model => model.Matricula)</dt>
+		<dd>@Html.DisplayFor(model => model.Matricula)</dd>
+	</dl>
+
+	<form asp-action="Delete">
+		<input type="hidden" asp-for="Id" />
+		<input type="submit" value="Excluir" class="btn-danger" />
+		<a asp-action="Index" class="back-link">← Voltar à lista</a>
+	</form>
+</div>
+

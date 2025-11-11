@@ -1,0 +1,125 @@
+﻿@model Biblioteca.Models.Livro
+
+@{
+	ViewData["Title"] = "Excluir Livro";
+}
+
+<style>
+	body {
+		font-family: 'Poppins', sans-serif;
+		background-color: #faf9fb;
+		color: #3b2f32;
+		padding: 40px;
+	}
+
+	h1 {
+		text-align: center;
+		color: #b86b77;
+		font-weight: 600;
+		margin-bottom: 15px;
+	}
+
+	h3 {
+		text-align: center;
+		color: #8a6a70;
+		font-weight: 500;
+		margin-bottom: 25px;
+	}
+
+	h4 {
+		color: #8a6a70;
+		text-align: center;
+		font-weight: 500;
+		margin-bottom: 10px;
+	}
+
+	.delete-box {
+		background-color: #fff;
+		border-radius: 15px;
+		padding: 30px;
+		box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+		max-width: 600px;
+		margin: 0 auto;
+	}
+
+	dl {
+		margin-bottom: 20px;
+	}
+
+	dt {
+		color: #b86b77;
+		font-weight: 500;
+	}
+
+	dd {
+		margin-bottom: 10px;
+		color: #3b2f32;
+	}
+
+	.btn-danger {
+		background-color: #e58ca0;
+		border: none;
+		padding: 10px 20px;
+		border-radius: 12px;
+		font-weight: 500;
+		color: white;
+		transition: 0.3s;
+	}
+
+		.btn-danger:hover {
+			background-color: #b86b77;
+		}
+
+	a {
+		color: #b86b77;
+		text-decoration: none;
+		transition: 0.3s;
+		font-weight: 500;
+	}
+
+		a:hover {
+			text-decoration: underline;
+			color: #e58ca0;
+		}
+
+	.action-buttons {
+		display: flex;
+		justify-content: center;
+		gap: 15px;
+		margin-top: 15px;
+	}
+</style>
+
+<h1>📕 Excluir Livro</h1>
+<h3>Tem certeza de que deseja excluir este livro?</h3>
+
+<div class="delete-box">
+	<h4>Detalhes do Livro</h4>
+	<hr />
+
+	<dl class="row">
+		<dt class="col-sm-4">Título</dt>
+		<dd class="col-sm-8">@Html.DisplayFor(model => model.Titulo)</dd>
+
+		<dt class="col-sm-4">Autor</dt>
+		<dd class="col-sm-8">@Html.DisplayFor(model => model.Autor)</dd>
+
+		<dt class="col-sm-4">Ano de Publicação</dt>
+		<dd class="col-sm-8">@Html.DisplayFor(model => model.AnoPublicacao)</dd>
+
+		<dt class="col-sm-4">Estoque</dt>
+		<dd class="col-sm-8">@Html.DisplayFor(model => model.Estoque)</dd>
+
+		<dt class="col-sm-4">Categoria</dt>
+		<dd class="col-sm-8">@Html.DisplayFor(model => model.Categoria.Nome)</dd>
+	</dl>
+
+	<form asp-action="Delete" class="text-center">
+		<input type="hidden" asp-for="Id" />
+
+		<div class="action-buttons">
+			<input type="submit" value="Excluir" class="btn btn-danger" />
+			<a asp-action="Index">Cancelar</a>
+		</div>
+	</form>
+</div>

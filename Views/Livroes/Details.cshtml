@@ -1,0 +1,114 @@
+﻿@model Biblioteca.Models.Livro
+
+@{
+	ViewData["Title"] = "Detalhes do Livro";
+}
+
+<style>
+	body {
+		font-family: 'Poppins', sans-serif;
+		background-color: #faf9fb;
+		color: #3b2f32;
+		padding: 40px;
+	}
+
+	h1 {
+		text-align: center;
+		color: #b86b77;
+		font-weight: 600;
+		margin-bottom: 15px;
+	}
+
+	h4 {
+		color: #8a6a70;
+		text-align: center;
+		font-weight: 500;
+		margin-bottom: 10px;
+	}
+
+	.details-box {
+		background-color: #fff;
+		border-radius: 15px;
+		padding: 30px;
+		box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+		max-width: 600px;
+		margin: 0 auto;
+	}
+
+	dl {
+		margin-bottom: 20px;
+	}
+
+	dt {
+		color: #b86b77;
+		font-weight: 500;
+	}
+
+	dd {
+		margin-bottom: 10px;
+		color: #3b2f32;
+	}
+
+	a {
+		color: #b86b77;
+		text-decoration: none;
+		transition: 0.3s;
+		font-weight: 500;
+	}
+
+		a:hover {
+			text-decoration: underline;
+			color: #e58ca0;
+		}
+
+	.action-buttons {
+		display: flex;
+		justify-content: center;
+		gap: 15px;
+		margin-top: 15px;
+	}
+
+	.btn-primary {
+		background-color: #e58ca0;
+		border: none;
+		padding: 10px 20px;
+		border-radius: 12px;
+		font-weight: 500;
+		color: white;
+		transition: 0.3s;
+	}
+
+		.btn-primary:hover {
+			background-color: #b86b77;
+		}
+</style>
+
+<h1>📖 Detalhes do Livro</h1>
+
+<div class="details-box">
+	<h4>Informações</h4>
+	<hr />
+
+	<dl class="row">
+		<dt class="col-sm-4">Título</dt>
+		<dd class="col-sm-8">@Html.DisplayFor(model => model.Titulo)</dd>
+
+		<dt class="col-sm-4">Autor</dt>
+		<dd class="col-sm-8">@Html.DisplayFor(model => model.Autor)</dd>
+
+		<dt class="col-sm-4">Ano de Publicação</dt>
+		<dd class="col-sm-8">@Html.DisplayFor(model => model.AnoPublicacao)</dd>
+
+		<dt class="col-sm-4">Estoque</dt>
+		<dd class="col-sm-8">@Html.DisplayFor(model => model.Estoque)</dd>
+
+		<dt class="col-sm-4">Categoria</dt>
+		<dd class="col-sm-8">@Html.DisplayFor(model => model.Categoria.Nome)</dd>
+	</dl>
+
+	<div class="action-buttons">
+		<a asp-action="Edit" asp-route-id="@Model?.Id" class="btn-primary">Editar</a>
+		<a asp-action="Index">Voltar à Lista</a>
+	</div>
+</div>
+

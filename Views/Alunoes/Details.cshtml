@@ -1,0 +1,102 @@
+﻿@model Biblioteca.Models.Aluno
+
+@{
+	ViewData["Title"] = "Detalhes do Aluno";
+}
+
+<style>
+	body {
+		font-family: 'Poppins', sans-serif;
+		background-color: #faf9fb;
+		color: #333;
+		padding: 40px;
+	}
+
+	h1 {
+		text-align: center;
+		color: #b86b77;
+		margin-bottom: 10px;
+		font-weight: 600;
+	}
+
+	h4 {
+		text-align: center;
+		color: #6d4c55;
+		font-weight: 500;
+		margin-bottom: 25px;
+	}
+
+	dl {
+		background-color: #fff;
+		border-radius: 16px;
+		padding: 25px 30px;
+		max-width: 450px;
+		margin: 0 auto 30px auto;
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+	}
+
+	dt {
+		color: #5b424a;
+		font-weight: 600;
+		margin-top: 10px;
+	}
+
+	dd {
+		margin-left: 0;
+		margin-bottom: 10px;
+		font-size: 15px;
+		color: #444;
+	}
+
+	.btn-edit {
+		background-color: #d7a9b9;
+		border: none;
+		padding: 10px 25px;
+		border-radius: 25px;
+		font-weight: 500;
+		color: white;
+		cursor: pointer;
+		transition: 0.3s;
+		text-decoration: none;
+	}
+
+		.btn-edit:hover {
+			background-color: #c68ca5;
+		}
+
+	.back-link {
+		color: #b86b77;
+		text-decoration: none;
+		font-weight: 500;
+		transition: color 0.3s;
+		margin-left: 10px;
+	}
+
+		.back-link:hover {
+			color: #e58ca0;
+			text-decoration: underline;
+		}
+
+	.buttons {
+		text-align: center;
+	}
+</style>
+
+<h1>Detalhes do Aluno</h1>
+<h4>Informações do cadastro</h4>
+
+<div>
+	<dl class="row">
+		<dt>@Html.DisplayNameFor(model => model.Nome)</dt>
+		<dd>@Html.DisplayFor(model => model.Nome)</dd>
+
+		<dt>@Html.DisplayNameFor(model => model.Matricula)</dt>
+		<dd>@Html.DisplayFor(model => model.Matricula)</dd>
+	</dl>
+</div>
+
+<div class="buttons">
+	<a asp-action="Edit" asp-route-id="@Model?.Id" class="btn-edit">Editar</a>
+	<a asp-action="Index" class="back-link">← Voltar à lista</a>
+</div>
+

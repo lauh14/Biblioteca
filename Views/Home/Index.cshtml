@@ -1,0 +1,176 @@
+﻿@{
+	ViewData["Title"] = "Biblioteca - Início";
+}
+
+<section class="home-root">
+	<div class="container">
+		<header class="brand">
+			<div class="logo">📚</div>
+			<h1>Biblioteca da Escola</h1>
+			<p class="subtitle">Um lugar para cultivar curiosidade com delicadeza.</p>
+		</header>
+
+		<nav class="cards">
+			<a asp-controller="Livroes" asp-action="Index" class="card">
+				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M3 5v14a1 1 0 001 1h13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+					<path d="M21 5h-9a2 2 0 00-2 2v10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+				</svg>
+				<span class="title">Livros</span>
+				<span class="desc">Gerenciar catálogo e estoque</span>
+			</a>
+
+			<a asp-controller="Categorias" asp-action="Index" class="card">
+				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+					<circle cx="12" cy="7" r="3" stroke="currentColor" stroke-width="1.5" fill="none"></circle>
+					<path d="M5 21v-2a4 4 0 014-4h6a4 4 0 014 4v2" stroke="currentColor" stroke-width="1.5" fill="none"></path>
+				</svg>
+				<span class="title">Categorias</span>
+				<span class="desc">Organize por temas</span>
+			</a>
+
+			<a asp-controller="Alunoes" asp-action="Index" class="card">
+				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M12 12a5 5 0 100-10 5 5 0 000 10z" stroke="currentColor" stroke-width="1.5" fill="none"></path>
+					<path d="M3 21v-1a4 4 0 014-4h10a4 4 0 014 4v1" stroke="currentColor" stroke-width="1.5" fill="none"></path>
+				</svg>
+				<span class="title">Alunos</span>
+				<span class="desc">Cadastrar e consultar alunos</span>
+			</a>
+
+			<a asp-controller="Emprestimoes" asp-action="Index" class="card">
+				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M3 7h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+					<path d="M7 21V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+					<path d="M17 21V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+				</svg>
+				<span class="title">Empréstimos</span>
+				<span class="desc">Registrar e devolver livros</span>
+			</a>
+
+			<a asp-controller="Emprestimoes" asp-action="EmAndamento" class="card">
+				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+					<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" fill="none"></circle>
+				</svg>
+				<span class="title">Em Andamento</span>
+				<span class="desc">Ver empréstimos não devolvidos</span>
+			</a>
+		</nav>
+
+		<footer class="foot">© @DateTime.Now.Year — Biblioteca da Escola</footer>
+	</div>
+</section>
+
+<style>
+	:root {
+		--bg: #fffafc;
+		--card: #ffffff;
+		--accent: #f7c8e0;
+		--muted: #a497a8;
+		--shadow: 0 6px 18px rgba(160,140,160,0.08);
+		--radius: 14px;
+	}
+
+	.home-root {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 80vh;
+		background: linear-gradient(180deg, #fff 0%, var(--bg) 100%);
+		padding: 40px 16px;
+	}
+
+	.container {
+		max-width: 980px;
+		width: 100%;
+		background: transparent;
+		text-align: center;
+	}
+
+	.brand {
+		margin-bottom: 28px;
+	}
+
+		.brand .logo {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 70px;
+			height: 70px;
+			border-radius: 50%;
+			background: linear-gradient(135deg, var(--accent), #fff);
+			box-shadow: var(--shadow);
+			font-size: 28px;
+		}
+
+		.brand h1 {
+			font-family: 'Montserrat', sans-serif;
+			font-weight: 700;
+			margin: 12px 0 6px;
+			color: #4a3a4f;
+		}
+
+	.subtitle {
+		color: var(--muted);
+		font-family: 'Montserrat', sans-serif;
+		font-weight: 300;
+		margin-top: 0;
+	}
+
+	.cards {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+		gap: 18px;
+		margin-top: 18px;
+	}
+
+	.card {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		padding: 18px;
+		border-radius: var(--radius);
+		background: var(--card);
+		box-shadow: var(--shadow);
+		text-decoration: none;
+		transition: transform .18s ease, box-shadow .18s ease;
+		color: #53374a;
+	}
+
+		.card:hover {
+			transform: translateY(-6px);
+			box-shadow: 0 12px 30px rgba(160,140,160,0.12);
+		}
+
+	.icon {
+		width: 36px;
+		height: 36px;
+		margin-bottom: 8px;
+		color: #8b6a85;
+	}
+
+	.title {
+		font-family: 'Montserrat', sans-serif;
+		font-weight: 600;
+		font-size: 16px;
+	}
+
+	.desc {
+		font-size: 13px;
+		color: var(--muted);
+		margin-top: 6px;
+	}
+
+	.foot {
+		margin-top: 30px;
+		color: var(--muted);
+		font-size: 13px;
+	}
+
+	.card {
+		padding: 14px;
+	}
+
+	}
+</style>
